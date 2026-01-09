@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explicación SQL - Alumnos</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="contenedor">
+        <header class="encabezado">
+            <h1 class="titulo">Explicación de Consultas SQL</h1>
+            <p class="subtitulo">Aprende SQL con ejemplos prácticos</p>
+        </header>
+
+        <nav class="navegacion">
+            <a href="index.html" class="enlace-navegacion">Consultas</a>
+            <a href="explicacion.html" class="enlace-navegacion activo">Explicación SQL</a>
+            <a href="estadisticas.html" class="enlace-navegacion">Estadísticas</a>
+        </nav>
+
+        <main class="contenedor-principal">
+            <h2>Consultas SQL Básicas</h2>
+
+            <div class="contenedor-explicaciones">
+                <div class="tarjeta-explicacion">
+                    <h3>SELECT *</h3>
+                    <p class="sql-ejemplo">SELECT * FROM Alumnos</p>
+                    <p>Recupera todos los registros y columnas de la tabla Alumnos.</p>
+                </div>
+
+                <div class="tarjeta-explicacion">
+                    <h3>WHERE</h3>
+                    <p class="sql-ejemplo">SELECT * FROM Alumnos WHERE Calificacion >= 6</p>
+                    <p>Filtra los resultados según una condición. En este caso, alumnos aprobados.</p>
+                </div>
+
+                <div class="tarjeta-explicacion">
+                    <h3>ORDER BY</h3>
+                    <p class="sql-ejemplo">SELECT * FROM Alumnos ORDER BY Calificacion DESC</p>
+                    <p>Ordena resultados de forma descendente (DESC) o ascendente (ASC).</p>
+                </div>
+
+                <div class="tarjeta-explicacion">
+                    <h3>COUNT</h3>
+                    <p class="sql-ejemplo">SELECT COUNT(*) FROM Alumnos</p>
+                    <p>Cuenta el número total de registros en la tabla.</p>
+                </div>
+            </div>
+
+            <div class="tabla-explicacion">
+                <h3>Tabla Alumnos</h3>
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Columna</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Id</td>
+                            <td>INT</td>
+                            <td>Identificador único (Primary Key)</td>
+                        </tr>
+                        <tr>
+                            <td>Nombre</td>
+                            <td>NVARCHAR(100)</td>
+                            <td>Nombre completo del alumno</td>
+                        </tr>
+                        <tr>
+                            <td>Calificacion</td>
+                            <td>DECIMAL(4,2)</td>
+                            <td>Calificación del alumno (0.00 a 10.00)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer class="pie-pagina">
+            <p>Sistema de Consultas SQL - Aprendizaje práctico</p>
+        </footer>
+    </div>
+
+    <script src="js/explicacion.js"></script>
+</body>
+</html>

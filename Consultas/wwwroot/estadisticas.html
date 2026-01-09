@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas - Alumnos</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="contenedor">
+        <header class="encabezado">
+            <h1 class="titulo">Estadísticas de Alumnos</h1>
+            <p class="subtitulo">Análisis de rendimiento académico</p>
+        </header>
+
+        <nav class="navegacion">
+            <a href="index.html" class="enlace-navegacion">Consultas</a>
+            <a href="explicacion.html" class="enlace-navegacion">Explicación SQL</a>
+            <a href="estadisticas.html" class="enlace-navegacion activo">Estadísticas</a>
+        </nav>
+
+        <main class="contenedor-principal">
+            <h2>Resumen General</h2>
+
+            <div id="contenedor-loading" class="contenedor-loading">
+                <div class="loading"></div>
+                <p>Cargando estadísticas...</p>
+            </div>
+
+            <div id="contenedor-estadisticas" class="contenedor-estadisticas">
+               
+            </div>
+
+            
+        </main>
+
+        <footer class="pie-pagina">
+            <p>Sistema de Consultas SQL - Análisis estadístico</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const API_BASE = '/api/Home';
+        const contenedorLoading = document.getElementById('contenedor-loading');
+        const contenedorEstadisticas = document.getElementById('contenedor-estadisticas');
+        const tablaTopCalificaciones = document.getElementById('tabla-top-calificaciones');
+
+        let graficoPastel = null;
+
+       
+        const mostrarLoading = (mostrar) => {
+            contenedorLoading.style.display = mostrar ? 'block' : 'none';
+        };
+
+       
+        const cargarEstadisticas = async () => {
+            mostrarLoading(true);
+
+            try {
+                const response = await fetch(`${API_BASE}/estadisticas`);
+                const resultado = await response.json();
+                const estadisticas = resultado.resultados;
+
+                mostrarEstadisticas(estadisticas); 
+
+            } catch (error) {
+                console.error('Error:', error);
+                contenedorEstadisticas.innerHTML = '<p>Error al cargar estadísticas</p>';
+            } finally {
+                mostrarLoading(false);
+            }
+        };
+
+      
+        const mostrarEstadisticas = (estadisticas) => {
+            contenedorEstadisticas.innerHTML = `
+            <div class="tarjeta-estadistica">
+                <div class="valor-estadistica">${estadisticas.totalAlumnos}</div>
+                <div class="titulo-estadistica">Total Alumnos</div>
+            </div>
+
+            <div class="tarjeta-estadistica">
+                <div class="valor-estadistica">${estadisticas.aprobados}</div>
+                <div class="titulo-estadistica">Aprobados</div>
+            </div>
+
+            <div class="tarjeta-estadistica">
+                <div class="valor-estadistica">${estadisticas.reprobados}</div>
+                <div class="titulo-estadistica">Reprobados</div>
+            </div>
+
+            <div class="tarjeta-estadistica">
+                <div class="valor-estadistica">${estadisticas.promedioGeneral}</div>
+                <div class="titulo-estadistica">Promedio</div>
+            </div>
+
+            <div class="tarjeta-estadistica">
+                <div class="valor-estadistica">${estadisticas.porcentajeAprobacion}%</div>
+                <div class="titulo-estadistica">% Aprobación</div>
+            </div>
+
+            <div class="tarjeta-estadistica">
+                <div class="valor-estadistica">${estadisticas.maximaCalificacion}</div>
+                <div class="titulo-estadistica">Máxima</div>
+            </div>
+
+            <div class="tarjeta-estadistica">
+                <div class="valor-estadistica">${estadisticas.minimaCalificacion}</div>
+                <div class="titulo-estadistica">Mínima</div>
+            </div>
+        `;
+        };
+        
+        cargarEstadisticas();
+    </script>
+</body>
+</html>

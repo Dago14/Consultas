@@ -1,0 +1,8 @@
+wwwroot\estadisticas.html
+wwwroot\estilos.css
+wwwroot\explicacion.html
+wwwroot\index.html
+C:\Users\Dagoberto\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\23169A79A971940D2180E3BDD9617145B9B132C6\transfers\2026-02\Consultas\Consultas\wwwroot\explicacion.html
+C:\Users\Dagoberto\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\23169A79A971940D2180E3BDD9617145B9B132C6\transfers\2026-02\Consultas\Consultas\wwwroot\estadisticas.html
+C:\Users\Dagoberto\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\23169A79A971940D2180E3BDD9617145B9B132C6\transfers\2026-02\Consultas\Consultas\wwwroot\estilos.css
+C:\Users\Dagoberto\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\23169A79A971940D2180E3BDD9617145B9B132C6\transfers\2026-02\Consultas\Consultas\wwwroot\index.html

@@ -1,0 +1,78 @@
+[
+  {
+    "ContainingType": "Consultas.Controllers.HomeController",
+    "Method": "GetAllAlumnos",
+    "RelativePath": "api/Home/alumnos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Consultas.Controllers.HomeController",
+    "Method": "GetAlumnosAprobados",
+    "RelativePath": "api/Home/aprobados",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Consultas.Controllers.HomeController",
+    "Method": "GetCountAlumnos",
+    "RelativePath": "api/Home/count",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Consultas.Controllers.HomeController",
+    "Method": "GetEstadisticas",
+    "RelativePath": "api/Home/estadisticas",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Consultas.Controllers.HomeController",
+    "Method": "GetAlumnosOrderBy",
+    "RelativePath": "api/Home/orderby",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Consultas.Controllers.HomeController",
+    "Method": "GetAlumnosReprobados",
+    "RelativePath": "api/Home/reprobados",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Consultas.Controllers.HomeController",
+    "Method": "GetAlumnoById",
+    "RelativePath": "api/Home/where/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

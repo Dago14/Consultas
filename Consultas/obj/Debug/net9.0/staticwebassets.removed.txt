@@ -1,0 +1,4 @@
+C:\Users\kaipr\source\repos\Consultas\wwwroot\estadisticas.html
+C:\Users\kaipr\source\repos\Consultas\wwwroot\explicacion.html
+C:\Users\kaipr\source\repos\Consultas\wwwroot\estilos.css
+C:\Users\kaipr\source\repos\Consultas\wwwroot\index.html

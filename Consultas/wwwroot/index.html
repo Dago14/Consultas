@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultas SQL - Alumnos</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="contenedor">
+        <header class="encabezado">
+            <h1 class="titulo">Sistema de Consultas SQL</h1>
+            <p class="subtitulo">Base de datos de Alumnos con Calificaciones</p>
+        </header>
+
+        <nav class="navegacion">
+            <a href="index.html" class="enlace-navegacion activo">Consultas</a>
+            <a href="explicacion.html" class="enlace-navegacion">Explicación SQL</a>
+            <a href="estadisticas.html" class="enlace-navegacion">Estadísticas</a>
+        </nav>
+
+        <main class="contenedor-principal">
+            <h2>Consultas Disponibles</h2>
+
+            <div class="contenedor-botones">
+                <button class="boton boton-sql" data-consulta="alumnos">
+                    SELECT * FROM Alumnos
+                </button>
+                <button class="boton boton-sql" data-consulta="aprobados">
+                    WHERE Calificación ≥ 6
+                </button>
+                <button class="boton boton-sql" data-consulta="reprobados">
+                    WHERE Calificación < 6
+                </button>
+                <button class="boton boton-sql" data-consulta="count">
+                    COUNT(*) Alumnos
+                </button>
+                <button class="boton boton-sql" data-consulta="orderby">
+                    ORDER BY Calificación
+                </button>
+                <button class="boton boton-sql" data-consulta="where" id="btn-where">
+                    WHERE por ID
+                </button>
+            </div>
+
+            <div id="input-where" class="input-where" style="display: none;">
+                <label for="id-alumno">ID del Alumno:</label>
+                <input type="number" id="id-alumno" min="1" max="20" placeholder="Ej: 1">
+                <button class="boton boton-primario" id="btn-ejecutar-where">
+                    Ejecutar WHERE
+                </button>
+            </div>
+
+            <div class="contenedor-consultas">
+                <div class="panel-consulta">
+                    <h3>Consulta SQL</h3>
+                    <textarea id="sql-query" class="area-sql" readonly></textarea>
+                </div>
+
+                <div class="panel-resultado">
+                    <h3>Resultados</h3>
+                    <textarea id="sql-result" class="area-resultado" readonly></textarea>
+                </div>
+            </div>
+
+            <div id="contenedor-loading" class="contenedor-loading" style="display: none;">
+                <div class="loading"></div>
+                <p>Ejecutando consulta...</p>
+            </div>
+        </main>
+
+        <footer class="pie-pagina">
+            <p>Sistema de Consultas SQL - Base de datos con 20 alumnos</p>
+        </footer>
+    </div>
+
+    <script>
+        const API_BASE = '/api/Home';
+        const sqlQueryElement = document.getElementById('sql-query');
+        const sqlResultElement = document.getElementById('sql-result');
+        const contenedorLoading = document.getElementById('contenedor-loading');
+        const inputWhere = document.getElementById('input-where');
+        const btnEjecutarWhere = document.getElementById('btn-ejecutar-where');
+        const idAlumnoInput = document.getElementById('id-alumno');              
+      
+        const mostrarLoading = (mostrar) => {
+            contenedorLoading.style.display = mostrar ? 'block' : 'none';
+        };
+
+        const formatearJSON = (obj) => {
+            try {
+                return JSON.stringify(obj, null, 2);
+            } catch {
+                return String(obj);
+            }
+        };
+
+       
+        const ejecutarConsulta = async (endpoint, id = null) => {
+            mostrarLoading(true);
+            sqlResultElement.value = '';
+
+            try {
+                let url = `${API_BASE}/${endpoint}`;
+                if (id) {
+                    url = `${API_BASE}/where/${id}`;
+                }
+
+                const response = await fetch(url);
+                const resultado = await response.json();
+
+                sqlQueryElement.value = resultado.consultaSql;
+                sqlResultElement.value = formatearJSON(resultado.resultados);
+            
+            } finally {
+                mostrarLoading(false);
+            }
+        };
+
+       
+        document.querySelectorAll('.boton-sql').forEach(boton => {
+            boton.addEventListener('click', (e) => {
+                const consulta = e.target.dataset.consulta;
+
+                if (consulta === 'where') {
+                    inputWhere.style.display = 'flex';
+                    sqlQueryElement.value = 'SELECT * FROM Alumnos WHERE Id = ?';
+                    sqlResultElement.value = 'Ingresa el ID del alumno (1-20)';
+                    idAlumnoInput.focus();
+                } else {
+                    inputWhere.style.display = 'none';
+                    ejecutarConsulta(consulta);
+                }
+            });
+        });
+
+      
+        btnEjecutarWhere.addEventListener('click', () => {
+            const id = parseInt(idAlumnoInput.value);
+
+            if (isNaN(id) || id < 1 || id > 20) {
+                alert('Ingresa un ID válido entre 1 y 20');
+                return;
+            }
+            ejecutarConsulta('where', id);
+        });
+           
+        sqlQueryElement.value = 'Selecciona una consulta para comenzar';
+        sqlResultElement.value = 'Los resultados aparecerán aquí';
+    </script>
+</body>
+</html>
